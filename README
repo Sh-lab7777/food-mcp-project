@@ -1,0 +1,174 @@
+# 🍽️ Food Management MCP Server
+
+A Food Management System built with **FastMCP**, **Claude AI**, and **OpenAI**, allowing natural language interaction with a MySQL food database through a beautiful Streamlit chatbot interface.
+
+---
+
+## 📖 Overview
+
+This project exposes food management operations (items, orders, order details) as MCP (Model Context Protocol) tools, enabling AI models to perform CRUD operations through natural language.
+
+---
+
+## 🚀 Features
+
+- ✅ Full CRUD for Food Items (Add, View, Update, Soft Delete)
+- ✅ Full CRUD for Orders & Order Details
+- ✅ Monthly Revenue Reporting
+- ✅ Claude AI integration via MCP
+- ✅ Streamlit Chatbot UI powered by OpenAI GPT-4o
+- ✅ Terminal-based Food Management App
+
+---
+
+## 🗂️ Project Structure
+
+```
+food-mcp-project/
+├── mcp_server.py              # Main MCP server (Items + Orders full CRUD)
+├── python_food_nlp_simple.py  # MCP server with Revenue tool + NLP
+├── mcp_server_mcp.py          # Minimal MCP server (Items only)
+├── food_chatbot.py            # Streamlit chatbot UI (OpenAI GPT-4o)
+├── food_app.py                # Terminal menu app
+├── claude_client.py           # Claude API client example
+├── requirements.txt           # Python dependencies
+├── .env.example               # Environment variable template
+├── .gitignore                 # Git ignore rules
+└── README.md
+```
+
+---
+
+## 🛠️ Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/food-mcp-project.git
+cd food-mcp-project
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Setup environment variables
+cp .env.example .env
+# Edit .env and add your API keys and DB credentials
+```
+
+---
+
+## ⚙️ Environment Setup
+
+Create a `.env` file (copy from `.env.example`):
+
+```env
+ANTHROPIC_API_KEY=your-anthropic-api-key
+OPENAI_API_KEY=your-openai-api-key
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=yourpassword
+DB_NAME=food_db
+```
+
+> ⚠️ **Never commit your `.env` file to GitHub!** It is already listed in `.gitignore`.
+
+---
+
+## 🗄️ Database Setup
+
+Run this SQL to create the required tables:
+
+```sql
+CREATE DATABASE food_db;
+USE food_db;
+
+CREATE TABLE items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255),
+  price FLOAT,
+  deleted TINYINT DEFAULT 0
+);
+
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer_id INT,
+  address VARCHAR(255),
+  description TEXT,
+  date DATE,
+  payment_type VARCHAR(50),
+  total FLOAT,
+  status VARCHAR(50),
+  deleted TINYINT DEFAULT 0
+);
+
+CREATE TABLE order_details (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT,
+  item_id INT,
+  quantity INT,
+  price FLOAT
+);
+```
+
+---
+
+## ▶️ Usage
+
+### 1. Run the Streamlit Chatbot (Recommended)
+```bash
+streamlit run food_chatbot.py
+```
+Enter your OpenAI API key in the sidebar and start chatting!
+
+### 2. Run the MCP Server
+```bash
+python mcp_server.py
+```
+
+### 3. Run the Terminal App
+```bash
+python food_app.py
+```
+
+---
+
+## 💬 Example Prompts (Chatbot)
+
+- `Show all food items`
+- `Add item 'Dosa' price 45`
+- `Update item 1 name to 'Idli' price 30`
+- `Delete item 3`
+- `Show all orders`
+- `Get details for order 1`
+- `What is the revenue this month?`
+
+---
+
+## 🔧 MCP Tools Available
+
+| Tool | Description |
+|------|-------------|
+| `get_items` | Get all food items |
+| `add_item` | Add new food item |
+| `update_item` | Update item name/price |
+| `delete_item` | Soft delete item |
+| `get_orders` | Get all orders |
+| `add_order` | Create new order |
+| `update_order` | Update order status/total |
+| `delete_order` | Soft delete order |
+| `get_order_details` | Get items in an order |
+| `add_order_detail` | Add item to order |
+| `update_order_detail` | Update order detail |
+| `delete_order_detail` | Remove item from order |
+| `revenue_this_month` | Get monthly revenue |
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! For major changes, please open an issue first.
+
+---
+
+## 📄 License
+
+MIT License

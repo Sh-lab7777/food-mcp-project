@@ -1,0 +1,9 @@
+fastmcp
+mysql-connector-python
+anthropic
+openai
+python-dotenv
+fastapi
+uvicorn
+streamlit
+requests
